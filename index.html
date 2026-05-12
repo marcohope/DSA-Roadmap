@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Roadmap</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface2: #21262d;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #7d8590;
+      --easy: #3fb950;
+      --medium: #d29922;
+      --hard: #f85149;
+      --accent: #58a6ff;
+      --accent-dim: #1f6feb;
+      --sidebar-w: 260px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    header h1 { font-size: 16px; font-weight: 600; letter-spacing: .3px; }
+    header h1 span { color: var(--accent); }
+    .header-stats {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .stat-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .stat-badge strong { color: var(--text); font-size: 15px; }
+    .global-bar-wrap {
+      width: 120px;
+      height: 6px;
+      background: var(--surface2);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .global-bar {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 9px;
+      transition: width .4s;
+    }
+
+    /* ── Layout ── */
+    .layout {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* ── Sidebar ── */
+    nav {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      flex-shrink: 0;
+      padding: 8px 0;
+    }
+    nav::-webkit-scrollbar { width: 4px; }
+    nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: background .15s, border-color .15s;
+      position: relative;
+    }
+    .nav-item:hover { background: var(--surface2); }
+    .nav-item.active {
+      background: var(--surface2);
+      border-left-color: var(--accent);
+    }
+    .nav-icon { font-size: 16px; flex-shrink: 0; }
+    .nav-label {
+      flex: 1;
+      font-size: 13px;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 10px;
+      background: var(--surface2);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .nav-item.active .nav-badge { background: var(--accent-dim); color: #fff; }
+
+    .nav-mini-bar {
+      position: absolute;
+      bottom: 0;
+      left: 19px;
+      right: 16px;
+      height: 2px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .nav-mini-fill { height: 100%; border-radius: 2px; background: var(--easy); transition: width .4s; }
+
+    /* ── Main ── */
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 32px;
+    }
+    main::-webkit-scrollbar { width: 6px; }
+    main::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .topic-header {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .topic-icon-big {
+      font-size: 32px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .topic-meta h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    .topic-meta p { color: var(--text-muted); font-size: 13px; line-height: 1.6; max-width: 640px; }
+    .topic-links { margin-top: 8px; display: flex; gap: 12px; }
+    .topic-link {
+      font-size: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .topic-link:hover { text-decoration: underline; }
+
+    /* Refresher card */
+    .refresher-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .refresher-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+    }
+    .refresher-toggle:hover { background: var(--surface2); }
+    .refresher-toggle .chevron { margin-left: auto; transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+    .refresher-toggle.open .chevron { transform: rotate(180deg); }
+    .refresher-body {
+      display: none;
+      padding: 0 16px 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.7;
+      border-top: 1px solid var(--border);
+    }
+    .refresher-body.open { display: block; }
+    .refresher-body code {
+      background: var(--bg);
+      color: #79c0ff;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 12px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      display: block;
+      margin: 12px 0;
+      white-space: pre;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+    .refresher-body p { margin-top: 10px; }
+    .refresher-body strong { color: var(--text); }
+
+    /* Progress bar for topic */
+    .topic-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .progress-bar-wrap {
+      flex: 1;
+      height: 6px;
+      background: var(--surface2);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--easy), var(--accent));
+      border-radius: 6px;
+      transition: width .4s;
+    }
+    .progress-label { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+    /* Difficulty sections */
+    .diff-section { margin-bottom: 28px; }
+    .diff-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 0;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .diff-heading.easy { color: var(--easy); }
+    .diff-heading.medium { color: var(--medium); }
+    .diff-heading.hard { color: var(--hard); }
+    .diff-heading hr { flex: 1; border: none; border-top: 1px solid var(--border); }
+
+    /* Problem row */
+    .problem-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      transition: border-color .15s, background .15s;
+    }
+    .problem-row:hover { border-color: var(--accent-dim); background: var(--surface2); }
+    .problem-row.done { opacity: .55; }
+    .problem-row.done .problem-title { text-decoration: line-through; color: var(--text-muted); }
+
+    .prob-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color .15s, background .15s;
+      font-size: 10px;
+    }
+    .prob-check:hover { border-color: var(--easy); }
+    .prob-check.checked { background: var(--easy); border-color: var(--easy); color: #fff; }
+
+    .problem-num { font-size: 12px; color: var(--text-muted); width: 36px; flex-shrink: 0; font-family: monospace; }
+    .problem-title { flex: 1; font-size: 13px; font-weight: 500; }
+    .problem-title a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .problem-title a:hover { color: var(--accent); text-decoration: underline; }
+
+    .diff-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .diff-pill.easy { background: rgba(63,185,80,.15); color: var(--easy); }
+    .diff-pill.medium { background: rgba(210,153,34,.15); color: var(--medium); }
+    .diff-pill.hard { background: rgba(248,81,73,.15); color: var(--hard); }
+
+    .lc-link {
+      font-size: 11px;
+      color: var(--accent);
+      text-decoration: none;
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border: 1px solid var(--accent-dim);
+      border-radius: 5px;
+      transition: background .15s;
+    }
+    .lc-link:hover { background: var(--accent-dim); color: #fff; }
+
+    /* Empty state */
+    .empty { color: var(--text-muted); font-size: 13px; text-align: center; padding: 60px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <span style="font-size:20px;">🗺️</span>
+    <h1>DSA <span>Roadmap</span></h1>
+  </div>
+  <div class="header-stats">
+    <div class="stat-badge"><strong id="solved-count">0</strong> solved</div>
+    <div class="stat-badge"><strong id="total-count">0</strong> total</div>
+    <div class="global-bar-wrap"><div class="global-bar" id="global-bar" style="width:0%"></div></div>
+    <div class="stat-badge" id="pct-label">0%</div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav id="sidebar"></nav>
+  <main id="main"></main>
+</div>
+
+<script>
+// ── Data ──────────────────────────────────────────────────────────────────────
+
+const TOPICS = [
+  {
+    id: 'arrays',
+    icon: '🗃️',
+    title: 'Arrays & Hashing',
+    order: 1,
+    refresher: {
+      when: 'Use when you need O(1) lookups, counting frequencies, or detecting duplicates. The giveaway: "find if X exists" or "count occurrences."',
+      template: `# Pattern skeleton
+seen = set()           # or defaultdict(int) for counts
+for x in nums:
+    if x in seen:
+        return True    # duplicate / target found
+    seen.add(x)`,
+      notes: 'Hashing trades space for time. Counter() is your best friend for frequency maps. Two-pass hash maps let you pre-build a lookup before iterating.',
+    },
+    links: [
+      { label: 'NeetCode playlist', url: 'https://neetcode.io/roadmap' },
+    ],
+    problems: [
+      { id: 217, title: 'Contains Duplicate', diff: 'easy' },
+      { id: 242, title: 'Valid Anagram', diff: 'easy' },
+      { id: 1, title: 'Two Sum', diff: 'easy' },
+      { id: 49, title: 'Group Anagrams', diff: 'medium' },
+      { id: 347, title: 'Top K Frequent Elements', diff: 'medium' },
+      { id: 238, title: 'Product of Array Except Self', diff: 'medium' },
+      { id: 36, title: 'Valid Sudoku', diff: 'medium' },
+      { id: 128, title: 'Longest Consecutive Sequence', diff: 'medium' },
+    ],
+  },
+  {
+    id: 'two-pointers',
+    icon: '👉👈',
+    title: 'Two Pointers',
+    order: 2,
+    refresher: {
+      when: 'Sorted array + "find pair/triplet" or "palindrome check." Two pointers shrink the search space in O(n) instead of O(n²) brute force.',
+      template: `l, r = 0, len(arr) - 1
+while l < r:
+    s = arr[l] + arr[r]
+    if s == target:
+        return [l, r]
+    elif s < target:
+        l += 1
+    else:
+        r -= 1`,
+      notes: 'For 3Sum: sort first, then fix one element and two-pointer the rest. Skip duplicates by advancing past equal values.',
+    },
+    links: [],
+    problems: [
+      { id: 125, title: 'Valid Palindrome', diff: 'easy' },
+      { id: 167, title: 'Two Sum II - Input Array Is Sorted', diff: 'medium' },
+      { id: 15, title: '3Sum', diff: 'medium' },
+      { id: 11, title: 'Container With Most Water', diff: 'medium' },
+      { id: 42, title: 'Trapping Rain Water', diff: 'hard' },
+    ],
+  },
+  {
+    id: 'sliding-window',
+    icon: '🪟',
+    title: 'Sliding Window',
+    order: 3,
+    refresher: {
+      when: 'Contiguous subarray / substring + "max/min length" or "all characters present." The window expands right and shrinks left when a constraint breaks.',
+      template: `l = 0
+window = {}
+for r, c in enumerate(s):
+    window[c] = window.get(c, 0) + 1
+    while <constraint violated>:
+        window[s[l]] -= 1
+        l += 1
+    ans = max(ans, r - l + 1)`,
+      notes: 'Fixed-size window: just add right element, remove leftmost. Variable window: shrink left until valid. Track the "need" vs "have" counts for substring problems.',
+    },
+    links: [],
+    problems: [
+      { id: 121, title: 'Best Time to Buy and Sell Stock', diff: 'easy' },
+      { id: 3, title: 'Longest Substring Without Repeating Characters', diff: 'medium' },
+      { id: 424, title: 'Longest Repeating Character Replacement', diff: 'medium' },
+      { id: 567, title: 'Permutation in String', diff: 'medium' },
+      { id: 76, title: 'Minimum Window Substring', diff: 'hard' },
+      { id: 239, title: 'Sliding Window Maximum', diff: 'hard' },
+    ],
+  },
+  {
+    id: 'stack',
+    icon: '📚',
+    title: 'Stack',
+    order: 4,
+    refresher: {
+      when: '"Matching pairs" (brackets, tags), "next greater element," or evaluating expressions. LIFO order is the key insight.',
+      template: `stack = []
+for ch in s:
+    if ch in '([{':
+        stack.append(ch)
+    else:
+        if not stack or stack[-1] != match[ch]:
+            return False
+        stack.pop()
+return not stack`,
+      notes: 'Monotonic stack: maintain increasing or decreasing order by popping before pushing. Used for next greater/smaller element problems.',
+    },
+    links: [],
+    problems: [
+      { id: 20, title: 'Valid Parentheses', diff: 'easy' },
+      { id: 155, title: 'Min Stack', diff: 'medium' },
+      { id: 150, title: 'Evaluate Reverse Polish Notation', diff: 'medium' },
+      { id: 22, title: 'Generate Parentheses', diff: 'medium' },
+      { id: 739, title: 'Daily Temperatures', diff: 'medium' },
+      { id: 853, title: 'Car Fleet', diff: 'medium' },
+      { id: 84, title: 'Largest Rectangle in Histogram', diff: 'hard' },
+    ],
+  },
+  {
+    id: 'binary-search',
+    icon: '🔍',
+    title: 'Binary Search',
+    order: 5,
+    refresher: {
+      when: 'Sorted data + "find target" or "find minimum X that satisfies condition." Can also apply to the answer space ("binary search on result").',
+      template: `l, r = 0, len(arr) - 1
+while l <= r:
+    m = (l + r) // 2
+    if arr[m] == target:
+        return m
+    elif arr[m] < target:
+        l = m + 1
+    else:
+        r = m - 1
+return -1`,
+      notes: 'Left-biased: use l <= r, return l for "first position." Right-biased: r = m - 1 finds leftmost. Always verify which boundary you want.',
+    },
+    links: [],
+    problems: [
+      { id: 704, title: 'Binary Search', diff: 'easy' },
+      { id: 74, title: 'Search a 2D Matrix', diff: 'medium' },
+      { id: 875, title: 'Koko Eating Bananas', diff: 'medium' },
+      { id: 153, title: 'Find Minimum in Rotated Sorted Array', diff: 'medium' },
+      { id: 33, title: 'Search in Rotated Sorted Array', diff: 'medium' },
+      { id: 981, title: 'Time Based Key-Value Store', diff: 'medium' },
+      { id: 4, title: 'Median of Two Sorted Arrays', diff: 'hard' },
+    ],
+  },
+  {
+    id: 'linked-list',
+    icon: '🔗',
+    title: 'Linked List',
+    order: 6,
+    refresher: {
+      when: 'In-place list manipulation, cycle detection, or merging. Fast/slow pointers (Floyd\'s) catch cycles and find midpoints in O(1) space.',
+      template: `# Reverse in place
+prev, curr = None, head
+while curr:
+    nxt = curr.next
+    curr.next = prev
+    prev = curr
+    curr = nxt
+return prev
+
+# Fast/slow pointer (cycle / midpoint)
+slow = fast = head
+while fast and fast.next:
+    slow = slow.next
+    fast = fast.next.next`,
+      notes: 'Dummy head node eliminates edge cases when inserting/deleting at the head. Always draw out pointer reassignments before coding.',
+    },
+    links: [],
+    problems: [
+      { id: 206, title: 'Reverse Linked List', diff: 'easy' },
+      { id: 21, title: 'Merge Two Sorted Lists', diff: 'easy' },
+      { id: 141, title: 'Linked List Cycle', diff: 'easy' },
+      { id: 143, title: 'Reorder List', diff: 'medium' },
+      { id: 19, title: 'Remove Nth Node From End of List', diff: 'medium' },
+      { id: 138, title: 'Copy List With Random Pointer', diff: 'medium' },
+      { id: 2, title: 'Add Two Numbers', diff: 'medium' },
+      { id: 287, title: 'Find the Duplicate Number', diff: 'medium' },
+      { id: 146, title: 'LRU Cache', diff: 'medium' },
+      { id: 23, title: 'Merge K Sorted Lists', diff: 'hard' },
+      { id: 25, title: 'Reverse Nodes in K-Group', diff: 'hard' },
+    ],
+  },
+  {
+    id: 'trees',
+    icon: '🌳',
+    title: 'Trees (DFS / BFS)',
+    order: 7,
+    refresher: {
+      when: 'Any binary tree / BST problem. DFS (recursion or stack) goes deep first — use for path sums, structure checks. BFS (queue) goes level by level — use for level-order or shortest path.',
+      template: `# DFS (recursive)
+def dfs(node):
+    if not node: return 0
+    left = dfs(node.left)
+    right = dfs(node.right)
+    return 1 + max(left, right)
+
+# BFS (iterative)
+from collections import deque
+q = deque([root])
+while q:
+    for _ in range(len(q)):   # level boundary
+        node = q.popleft()
+        if node.left: q.append(node.left)
+        if node.right: q.append(node.right)`,
+      notes: 'BST property: left < node < right. Inorder traversal of BST yields sorted order. For LCA: recurse; if both targets are left → go left, both right → go right, else current is LCA.',
+    },
+    links: [],
+    problems: [
+      { id: 226, title: 'Invert Binary Tree', diff: 'easy' },
+      { id: 104, title: 'Maximum Depth of Binary Tree', diff: 'easy' },
+      { id: 543, title: 'Diameter of Binary Tree', diff: 'easy' },
+      { id: 110, title: 'Balanced Binary Tree', diff: 'easy' },
+      { id: 100, title: 'Same Tree', diff: 'easy' },
+      { id: 572, title: 'Subtree of Another Tree', diff: 'easy' },
+      { id: 235, title: 'Lowest Common Ancestor of a BST', diff: 'medium' },
+      { id: 102, title: 'Binary Tree Level Order Traversal', diff: 'medium' },
+      { id: 199, title: 'Binary Tree Right Side View', diff: 'medium' },
+      { id: 1448, title: 'Count Good Nodes in Binary Tree', diff: 'medium' },
+      { id: 98, title: 'Validate Binary Search Tree', diff: 'medium' },
+      { id: 230, title: 'Kth Smallest Element in a BST', diff: 'medium' },
+      { id: 105, title: 'Construct Binary Tree from Preorder and Inorder Traversal', diff: 'medium' },
+      { id: 124, title: 'Binary Tree Maximum Path Sum', diff: 'hard' },
+      { id: 297, title: 'Serialize and Deserialize Binary Tree', diff: 'hard' },
+    ],
+  },
+  {
+    id: 'tries',
+    icon: '🌐',
+    title: 'Tries',
+    order: 8,
+    refresher: {
+      when: 'Prefix search, autocomplete, or word dictionary lookups. A trie stores each character as a node — O(L) insert/search (L = word length).',
+      template: `class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.end = False
+
+class Trie:
+    def __init__(self): self.root = TrieNode()
+
+    def insert(self, word):
+        node = self.root
+        for c in word:
+            if c not in node.children:
+                node.children[c] = TrieNode()
+            node = node.children[c]
+        node.end = True
+
+    def search(self, word):
+        node = self.root
+        for c in word:
+            if c not in node.children: return False
+            node = node.children[c]
+        return node.end`,
+      notes: 'DFS on a trie naturally enumerates all words with a given prefix. For wildcard search ("."), branch into every child.',
+    },
+    links: [],
+    problems: [
+      { id: 208, title: 'Implement Trie (Prefix Tree)', diff: 'medium' },
+      { id: 211, title: 'Design Add and Search Words Data Structure', diff: 'medium' },
+      { id: 212, title: 'Word Search II', diff: 'hard' },
+    ],
+  },
+  {
+    id: 'heap',
+    icon: '⛰️',
+    title: 'Heap / Priority Queue',
+    order: 9,
+    refresher: {
+      when: '"K largest/smallest," "top K," or "streaming median." Python\'s heapq is a min-heap; negate values for max-heap.',
+      template: `import heapq
+
+# K largest elements
+heap = []
+for num in nums:
+    heapq.heappush(heap, num)
+    if len(heap) > k:
+        heapq.heappop(heap)   # evict smallest
+return list(heap)
+
+# Max-heap: push -val, pop gives -min = max
+heapq.heappush(h, -val)
+max_val = -heapq.heappop(h)`,
+      notes: 'heapq.heapify() is O(n). nsmallest / nlargest convenience wrappers exist but aren\'t interview-friendly — stick with push/pop. Two heaps (max + min) solves the running median.',
+    },
+    links: [],
+    problems: [
+      { id: 703, title: 'Kth Largest Element in a Stream', diff: 'easy' },
+      { id: 1046, title: 'Last Stone Weight', diff: 'easy' },
+      { id: 973, title: 'K Closest Points to Origin', diff: 'medium' },
+      { id: 215, title: 'Kth Largest Element in an Array', diff: 'medium' },
+      { id: 621, title: 'Task Scheduler', diff: 'medium' },
+      { id: 355, title: 'Design Twitter', diff: 'medium' },
+      { id: 295, title: 'Find Median from Data Stream', diff: 'hard' },
+    ],
+  },
+  {
+    id: 'backtracking',
+    icon: '↩️',
+    title: 'Backtracking',
+    order: 10,
+    refresher: {
+      when: '"Generate all combinations/permutations/subsets" or constraint-satisfaction (Sudoku, N-Queens). Explore → recurse → undo.',
+      template: `def backtrack(start, path):
+    result.append(path[:])    # record state
+    for i in range(start, len(nums)):
+        path.append(nums[i])
+        backtrack(i + 1, path)  # i+1 = no reuse; i = reuse
+        path.pop()              # undo
+
+result = []
+backtrack(0, [])`,
+      notes: 'Prune early: sort input and break/continue when a candidate can\'t lead to a valid solution. For permutations, use a "used" boolean array instead of start index.',
+    },
+    links: [],
+    problems: [
+      { id: 78, title: 'Subsets', diff: 'medium' },
+      { id: 39, title: 'Combination Sum', diff: 'medium' },
+      { id: 46, title: 'Permutations', diff: 'medium' },
+      { id: 90, title: 'Subsets II', diff: 'medium' },
+      { id: 40, title: 'Combination Sum II', diff: 'medium' },
+      { id: 79, title: 'Word Search', diff: 'medium' },
+      { id: 17, title: 'Letter Combinations of a Phone Number', diff: 'medium' },
+      { id: 131, title: 'Palindrome Partitioning', diff: 'medium' },
+      { id: 51, title: 'N-Queens', diff: 'hard' },
+    ],
+  },
+  {
+    id: 'graphs',
+    icon: '🕸️',
+    title: 'Graphs',
+    order: 11,
+    refresher: {
+      when: 'Grid traversal, connected components, shortest path, or dependency ordering (cycle detection in directed graphs = topological sort).',
+      template: `# BFS shortest path
+from collections import deque
+visited = set()
+q = deque([(start, 0)])
+visited.add(start)
+while q:
+    node, dist = q.popleft()
+    if node == target: return dist
+    for nei in graph[node]:
+        if nei not in visited:
+            visited.add(nei)
+            q.append((nei, dist + 1))
+
+# DFS on grid (island pattern)
+def dfs(r, c):
+    if r < 0 or r >= rows or c < 0 or c >= cols: return
+    if grid[r][c] != '1': return
+    grid[r][c] = '0'          # mark visited in-place
+    for dr, dc in [(-1,0),(1,0),(0,-1),(0,1)]:
+        dfs(r+dr, c+dc)`,
+      notes: 'Union-Find (DSU) for dynamic connectivity / redundant edges. Topological sort (Kahn\'s algorithm) for course scheduling. Dijkstra for weighted shortest path.',
+    },
+    links: [],
+    problems: [
+      { id: 200, title: 'Number of Islands', diff: 'medium' },
+      { id: 133, title: 'Clone Graph', diff: 'medium' },
+      { id: 695, title: 'Max Area of Island', diff: 'medium' },
+      { id: 417, title: 'Pacific Atlantic Water Flow', diff: 'medium' },
+      { id: 130, title: 'Surrounded Regions', diff: 'medium' },
+      { id: 994, title: 'Rotting Oranges', diff: 'medium' },
+      { id: 207, title: 'Course Schedule', diff: 'medium' },
+      { id: 210, title: 'Course Schedule II', diff: 'medium' },
+      { id: 684, title: 'Redundant Connection', diff: 'medium' },
+      { id: 323, title: 'Number of Connected Components in an Undirected Graph', diff: 'medium' },
+      { id: 261, title: 'Graph Valid Tree', diff: 'medium' },
+      { id: 127, title: 'Word Ladder', diff: 'hard' },
+    ],
+  },
+  {
+    id: 'dp-1d',
+    icon: '📈',
+    title: '1D Dynamic Programming',
+    order: 12,
+    refresher: {
+      when: '"How many ways" or "optimal value" with overlapping subproblems. Recognize: choices at each step + previous results reused. Bottom-up is usually cleaner.',
+      template: `# Climbing Stairs archetype (1D DP)
+dp = [0] * (n + 1)
+dp[0], dp[1] = 1, 1
+for i in range(2, n + 1):
+    dp[i] = dp[i-1] + dp[i-2]
+
+# Space-optimized (rolling variables)
+a, b = 1, 1
+for _ in range(2, n + 1):
+    a, b = b, a + b`,
+      notes: 'Define dp[i] clearly before coding ("dp[i] = max profit using first i items"). Coin change = unbounded knapsack. 0/1 knapsack: iterate items outer, capacity inner.',
+    },
+    links: [],
+    problems: [
+      { id: 70, title: 'Climbing Stairs', diff: 'easy' },
+      { id: 746, title: 'Min Cost Climbing Stairs', diff: 'easy' },
+      { id: 198, title: 'House Robber', diff: 'medium' },
+      { id: 213, title: 'House Robber II', diff: 'medium' },
+      { id: 5, title: 'Longest Palindromic Substring', diff: 'medium' },
+      { id: 647, title: 'Palindromic Substrings', diff: 'medium' },
+      { id: 91, title: 'Decode Ways', diff: 'medium' },
+      { id: 322, title: 'Coin Change', diff: 'medium' },
+      { id: 152, title: 'Maximum Product Subarray', diff: 'medium' },
+      { id: 139, title: 'Word Break', diff: 'medium' },
+      { id: 300, title: 'Longest Increasing Subsequence', diff: 'medium' },
+      { id: 416, title: 'Partition Equal Subset Sum', diff: 'medium' },
+      { id: 312, title: 'Burst Balloons', diff: 'hard' },
+    ],
+  },
+];
+
+// ── State ─────────────────────────────────────────────────────────────────────
+
+const STORAGE_KEY = 'dsa_roadmap_done';
+
+function loadDone() {
+  try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')); }
+  catch { return new Set(); }
+}
+
+function saveDone(set) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+}
+
+let done = loadDone();
+let activeId = TOPICS[0].id;
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+function probKey(topicId, probId) { return `${topicId}::${probId}`; }
+
+function lcUrl(id) { return `https://leetcode.com/problems/${slugify(id)}/`; }
+
+const SLUG_MAP = {
+  217: 'contains-duplicate', 242: 'valid-anagram', 1: 'two-sum',
+  49: 'group-anagrams', 347: 'top-k-frequent-elements',
+  238: 'product-of-array-except-self', 36: 'valid-sudoku',
+  128: 'longest-consecutive-sequence', 125: 'valid-palindrome',
+  167: 'two-sum-ii-input-array-is-sorted', 15: 'three-sum',
+  11: 'container-with-most-water', 42: 'trapping-rain-water',
+  121: 'best-time-to-buy-and-sell-stock',
+  3: 'longest-substring-without-repeating-characters',
+  424: 'longest-repeating-character-replacement',
+  567: 'permutation-in-string', 76: 'minimum-window-substring',
+  239: 'sliding-window-maximum', 20: 'valid-parentheses',
+  155: 'min-stack', 150: 'evaluate-reverse-polish-notation',
+  22: 'generate-parentheses', 739: 'daily-temperatures',
+  853: 'car-fleet', 84: 'largest-rectangle-in-histogram',
+  704: 'binary-search', 74: 'search-a-2d-matrix',
+  875: 'koko-eating-bananas',
+  153: 'find-minimum-in-rotated-sorted-array',
+  33: 'search-in-rotated-sorted-array',
+  981: 'time-based-key-value-store',
+  4: 'median-of-two-sorted-arrays', 206: 'reverse-linked-list',
+  21: 'merge-two-sorted-lists', 141: 'linked-list-cycle',
+  143: 'reorder-list',
+  19: 'remove-nth-node-from-end-of-list',
+  138: 'copy-list-with-random-pointer', 2: 'add-two-numbers',
+  287: 'find-the-duplicate-number', 146: 'lru-cache',
+  23: 'merge-k-sorted-lists', 25: 'reverse-nodes-in-k-group',
+  226: 'invert-binary-tree', 104: 'maximum-depth-of-binary-tree',
+  543: 'diameter-of-binary-tree', 110: 'balanced-binary-tree',
+  100: 'same-tree', 572: 'subtree-of-another-tree',
+  235: 'lowest-common-ancestor-of-a-binary-search-tree',
+  102: 'binary-tree-level-order-traversal',
+  199: 'binary-tree-right-side-view',
+  1448: 'count-good-nodes-in-binary-tree',
+  98: 'validate-binary-search-tree',
+  230: 'kth-smallest-element-in-a-bst',
+  105: 'construct-binary-tree-from-preorder-and-inorder-traversal',
+  124: 'binary-tree-maximum-path-sum',
+  297: 'serialize-and-deserialize-binary-tree',
+  208: 'implement-trie-prefix-tree',
+  211: 'design-add-and-search-words-data-structure',
+  212: 'word-search-ii', 703: 'kth-largest-element-in-a-stream',
+  1046: 'last-stone-weight', 973: 'k-closest-points-to-origin',
+  215: 'kth-largest-element-in-an-array', 621: 'task-scheduler',
+  355: 'design-twitter', 295: 'find-median-from-data-stream',
+  78: 'subsets', 39: 'combination-sum', 46: 'permutations',
+  90: 'subsets-ii', 40: 'combination-sum-ii', 79: 'word-search',
+  17: 'letter-combinations-of-a-phone-number',
+  131: 'palindrome-partitioning', 51: 'n-queens',
+  200: 'number-of-islands', 133: 'clone-graph',
+  695: 'max-area-of-island', 417: 'pacific-atlantic-water-flow',
+  130: 'surrounded-regions', 994: 'rotting-oranges',
+  207: 'course-schedule', 210: 'course-schedule-ii',
+  684: 'redundant-connection',
+  323: 'number-of-connected-components-in-an-undirected-graph',
+  261: 'graph-valid-tree', 127: 'word-ladder',
+  70: 'climbing-stairs', 746: 'min-cost-climbing-stairs',
+  198: 'house-robber', 213: 'house-robber-ii',
+  5: 'longest-palindromic-substring', 647: 'palindromic-substrings',
+  91: 'decode-ways', 322: 'coin-change',
+  152: 'maximum-product-subarray', 139: 'word-break',
+  300: 'longest-increasing-subsequence',
+  416: 'partition-equal-subset-sum', 312: 'burst-balloons',
+};
+
+function lcUrlById(id) {
+  const slug = SLUG_MAP[id];
+  return slug ? `https://leetcode.com/problems/${slug}/` : `https://leetcode.com/problems/`;
+}
+
+function topicStats(topic) {
+  const total = topic.problems.length;
+  const solved = topic.problems.filter(p => done.has(probKey(topic.id, p.id))).length;
+  return { total, solved, pct: total ? Math.round(solved / total * 100) : 0 };
+}
+
+function globalStats() {
+  let total = 0, solved = 0;
+  TOPICS.forEach(t => { const s = topicStats(t); total += s.total; solved += s.solved; });
+  return { total, solved, pct: total ? Math.round(solved / total * 100) : 0 };
+}
+
+// ── Render sidebar ────────────────────────────────────────────────────────────
+
+function renderSidebar() {
+  const nav = document.getElementById('sidebar');
+  nav.innerHTML = TOPICS.map(t => {
+    const { total, solved, pct } = topicStats(t);
+    const isActive = t.id === activeId;
+    return `
+      <div class="nav-item${isActive ? ' active' : ''}" data-id="${t.id}">
+        <span class="nav-icon">${t.icon}</span>
+        <span class="nav-label">${t.title}</span>
+        <span class="nav-badge">${solved}/${total}</span>
+        <span class="nav-mini-bar"><span class="nav-mini-fill" style="width:${pct}%"></span></span>
+      </div>`;
+  }).join('');
+
+  nav.querySelectorAll('.nav-item').forEach(el => {
+    el.addEventListener('click', () => {
+      activeId = el.dataset.id;
+      renderSidebar();
+      renderMain();
+    });
+  });
+}
+
+// ── Render main ───────────────────────────────────────────────────────────────
+
+function renderMain() {
+  const topic = TOPICS.find(t => t.id === activeId);
+  if (!topic) { document.getElementById('main').innerHTML = '<div class="empty">Select a topic.</div>'; return; }
+
+  const { total, solved, pct } = topicStats(topic);
+
+  const byDiff = { easy: [], medium: [], hard: [] };
+  topic.problems.forEach(p => (byDiff[p.diff] || byDiff.medium).push(p));
+
+  const diffLabel = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+
+  const diffSections = ['easy', 'medium', 'hard'].map(d => {
+    const probs = byDiff[d];
+    if (!probs.length) return '';
+    return `
+      <div class="diff-section">
+        <div class="diff-heading ${d}">${diffLabel[d]}<hr /></div>
+        ${probs.map(p => {
+          const key = probKey(topic.id, p.id);
+          const isDone = done.has(key);
+          return `
+            <div class="problem-row${isDone ? ' done' : ''}" id="row-${key.replace('::', '-')}">
+              <div class="prob-check${isDone ? ' checked' : ''}" data-key="${key}" title="Mark complete">
+                ${isDone ? '✓' : ''}
+              </div>
+              <span class="problem-num">#${p.id}</span>
+              <div class="problem-title">
+                <a href="${lcUrlById(p.id)}" target="_blank" rel="noopener">${p.title}</a>
+              </div>
+              <span class="diff-pill ${p.diff}">${diffLabel[p.diff]}</span>
+              <a class="lc-link" href="${lcUrlById(p.id)}" target="_blank" rel="noopener">Solve →</a>
+            </div>`;
+        }).join('')}
+      </div>`;
+  }).join('');
+
+  const r = topic.refresher;
+  const refresherId = `ref-${topic.id}`;
+
+  document.getElementById('main').innerHTML = `
+    <div class="topic-header">
+      <div class="topic-icon-big">${topic.icon}</div>
+      <div class="topic-meta">
+        <h2>${topic.title}</h2>
+        <p>${r.when}</p>
+        ${topic.links.length ? `<div class="topic-links">${topic.links.map(l => `<a class="topic-link" href="${l.url}" target="_blank" rel="noopener">↗ ${l.label}</a>`).join('')}</div>` : ''}
+      </div>
+    </div>
+
+    <div class="topic-progress">
+      <span class="progress-label">${solved} / ${total} solved</span>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+      <span class="progress-label">${pct}%</span>
+    </div>
+
+    <div class="refresher-card">
+      <button class="refresher-toggle" id="${refresherId}-toggle">
+        📖 Pattern Refresher
+        <span class="chevron">▼</span>
+      </button>
+      <div class="refresher-body" id="${refresherId}-body">
+        <p style="margin-top:14px"><strong>When to use:</strong> ${r.when}</p>
+        <code>${r.template}</code>
+        <p><strong>Key insight:</strong> ${r.notes}</p>
+      </div>
+    </div>
+
+    ${diffSections}
+  `;
+
+  // Toggle refresher
+  const toggleBtn = document.getElementById(`${refresherId}-toggle`);
+  const bodyEl = document.getElementById(`${refresherId}-body`);
+  toggleBtn.addEventListener('click', () => {
+    const open = bodyEl.classList.toggle('open');
+    toggleBtn.classList.toggle('open', open);
+  });
+
+  // Checkboxes
+  document.querySelectorAll('.prob-check').forEach(el => {
+    el.addEventListener('click', () => {
+      const key = el.dataset.key;
+      if (done.has(key)) {
+        done.delete(key);
+        el.classList.remove('checked');
+        el.textContent = '';
+        el.closest('.problem-row').classList.remove('done');
+      } else {
+        done.add(key);
+        el.classList.add('checked');
+        el.textContent = '✓';
+        el.closest('.problem-row').classList.add('done');
+      }
+      saveDone(done);
+      updateHeader();
+      updateSidebarItem(activeId);
+    });
+  });
+
+  updateHeader();
+}
+
+// ── Incremental updates ───────────────────────────────────────────────────────
+
+function updateHeader() {
+  const { total, solved, pct } = globalStats();
+  document.getElementById('solved-count').textContent = solved;
+  document.getElementById('total-count').textContent = total;
+  document.getElementById('global-bar').style.width = pct + '%';
+  document.getElementById('pct-label').textContent = pct + '%';
+}
+
+function updateSidebarItem(id) {
+  const topic = TOPICS.find(t => t.id === id);
+  if (!topic) return;
+  const { total, solved, pct } = topicStats(topic);
+  const el = document.querySelector(`.nav-item[data-id="${id}"]`);
+  if (!el) return;
+  el.querySelector('.nav-badge').textContent = `${solved}/${total}`;
+  el.querySelector('.nav-mini-fill').style.width = pct + '%';
+}
+
+// ── Boot ──────────────────────────────────────────────────────────────────────
+
+renderSidebar();
+renderMain();
+updateHeader();
+</script>
+</body>
+</html>
